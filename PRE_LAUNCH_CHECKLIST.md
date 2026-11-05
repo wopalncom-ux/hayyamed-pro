@@ -1,7 +1,7 @@
 # Hayya Med Pro — Pre-Launch Checklist
 ## Classification: Internal — Operational
 ## Owner: COO + CTO
-## Last Updated: 2026-07-04 (refreshed against actual repo/prod state — 87 migrations, government portal v2, credentials vault, Gemini AI switch)
+## Last Updated: 2026-11-05 (mobile + government items re-verified against code; all other items unchanged since the 2026-07-04 refresh and not re-verified against production)
 
 ---
 
@@ -313,7 +313,7 @@ Also fixed the same session: the HayyaVoice orb (`components/ai/HayyaVoiceOrb.ts
 - [x] Apple app-site-association + assetlinks.json stubs (⚠ TEAMID/SHA256 still PLACEHOLDER — need real values after enrollment)
 - [ ] FCM + APNs push configured for React Native — blocked on Firebase/Apple enrollment above
 - [ ] TestFlight / internal track beta
-- [ ] **Known bug:** `mobile/app/(tabs)/index.tsx:135` dashboard CTA `onPress` is a no-op stub — needs `Linking.openURL("https://hayyamed.pro/dashboard")`
+- [x] ~~**Known bug:** `mobile/app/(tabs)/index.tsx:135` dashboard CTA `onPress` was a no-op stub~~ — verified 2026-11-05: already calls `Linking.openURL("https://hayyamed.pro/dashboard")` (fixed in 5b4667b)
 - [ ] Add `@react-native-community/netinfo` for proactive offline banner (currently only reactive on failed insert)
 
 ### Government Portal — rebuilt as v2 jurisdiction-wide oversight (2026-07-01, migrations 084–086)
@@ -328,7 +328,7 @@ Also fixed the same session: the HayyaVoice orb (`components/ai/HayyaVoiceOrb.ts
 - [x] Country-scoped announcements with PDF/file attachments + profession targeting
 - [x] Modern dashboard charts (compliance donut, profession bars) + red-zone flagging
 - [x] PDF report export (@react-pdf/renderer) migrated to jurisdiction model
-- [ ] Government/settings page — removed in v2 rebuild; confirm no dangling nav links reference it
+- [x] Government/settings page — removed in v2 rebuild; verified 2026-11-05: no nav links reference it. Only leftover is the unused server action `updateGovernmentSettings` in `app/(government)/government/actions.ts` (no callers; safe to delete in a cleanup pass)
 
 ### University Portal
 - [x] University registration + settings
