@@ -88,7 +88,11 @@ export async function GET(req: Request): Promise<NextResponse> {
   }
   ws.autoFilter = { from: "A1", to: "K1" };
 
-  const buffer = await wb.xlsx.writeBuffer();
+  // exceljs's own .d.ts declares a local, empty `Buffer` shadow type (it is a
+  // module file with a top-level `interface Buffer {}`), so writeBuffer()'s
+  // declared return type is not the real Node Buffer — cast through unknown
+  // to recover the real type instead of fighting the structural mismatch.
+  const buffer = (await wb.xlsx.writeBuffer()) as unknown as Buffer;
 
   logAudit({
     actorAuthId: user.id,
@@ -99,7 +103,7 @@ export async function GET(req: Request): Promise<NextResponse> {
   });
 
   const date = new Date().toISOString().slice(0, 10);
-  return new NextResponse(Buffer.from(buffer), {
+  return new NextResponse(buffer, {
     headers: {
       "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
       "Content-Disposition": `attachment; filename="education-${authority.jurisdictionCountry}-${date}.xlsx"`,
