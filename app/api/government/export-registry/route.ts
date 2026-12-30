@@ -116,7 +116,7 @@ export async function GET(req: Request): Promise<NextResponse> {
 
   const date = new Date().toISOString().slice(0, 10);
   const tag = filtered ? "-filtered" : "";
-  return new NextResponse(new Uint8Array(buffer), {
+  return new NextResponse(Buffer.from(buffer), {
     headers: {
       "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
       "Content-Disposition": `attachment; filename="registry-${authority.jurisdictionCountry}${tag}-${date}.xlsx"`,
