@@ -27,7 +27,7 @@
   },
   "trust": {
     "authority_text": "CME rules sourced directly from all 7 GCC licensing authorities",
-    "pdpl": "Qatar PDPL compliant",
+    "pdpl": "Data stored in Qatar",
     "data_hosted": "Hosted on Google Cloud in Qatar",
     "claude_ai": "Powered by Gemini AI",
     "trial": "14-day Pro trial · No card"
@@ -61,7 +61,7 @@
     "mission_label": "Mission",
     "mission_text": "We build AI-powered tools that eliminate compliance uncertainty for healthcare professionals. Built in Qatar, trusted across borders, powered by intelligence that understands local regulations, speaks Arabic, and never sleeps.",
     "brand_name": "Hayya Med AI",
-    "brand_tagline": "Registered in Qatar 🇶🇦 · Qatar PDPL Compliant · GCC Data Residency",
+    "brand_tagline": "Registered in Qatar 🇶🇦 · Qatar PDPL Compliant · Data Stored in Qatar",
     "stat_countries": "GCC Countries",
     "stat_authorities": "Licensing Authorities",
     "stat_setup": "Setup time",

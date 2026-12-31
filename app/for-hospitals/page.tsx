@@ -118,7 +118,7 @@ const faqJsonLd = {
       name: "Is our staff's personal data secure?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "The application layer runs on GCP infrastructure in Doha, Qatar; database storage does not currently reside in-region. Row-level security ensures no staff member can see another's records. Hayya Med Pro signs a Data Processing Agreement (DPA) with every hospital account before any data is shared.",
+        text: "Both the application and the database run on GCP infrastructure in Doha, Qatar — full in-region data residency. Row-level security ensures no staff member can see another's records. Hayya Med Pro signs a Data Processing Agreement (DPA) with every hospital account before any data is shared.",
       },
     },
     {
@@ -165,8 +165,8 @@ const FEATURES = [
   },
   {
     icon: "🔒",
-    title: "GCC data residency",
-    body: "All data stored in Qatar (GCP me-central1). Signed DPA included. Row-level security — staff control their own data visibility. Full Qatar PDPL compliance.",
+    title: "Data stored in Qatar, DPA included",
+    body: "Application and database both run on GCP me-central1 (Doha, Qatar) — full in-region data residency. Signed DPA included. Row-level security — staff control their own data visibility.",
   },
   {
     icon: "🤖",
@@ -204,7 +204,7 @@ const FAQS = [
   },
   {
     q: "Is staff personal data secure?",
-    a: "The application layer runs in Doha, Qatar (GCP me-central1); database storage does not currently reside in-region. Hayya Med Pro signs a DPA with every hospital account before data is shared. Row-level security ensures staff cannot access each other's records.",
+    a: "Both the application and the database run in Doha, Qatar (GCP me-central1) — full in-region data residency. Hayya Med Pro signs a DPA with every hospital account before data is shared. Row-level security ensures staff cannot access each other's records.",
   },
   {
     q: "What does it cost for a hospital?",
@@ -322,7 +322,7 @@ export default function ForHospitalsPage() {
                     "Department views for heads of department",
                     "QCHP-formatted reports generated in one click",
                     "Audit-ready PDF exports for JCI and CBAHI surveyors",
-                    "Data stored in Qatar — PDPL compliant, DPA signed",
+                    "Data stored in Qatar (GCP me-central1), DPA signed",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-3 text-sm text-[#111]">
                       <span className="text-[#16a34a] mt-0.5 flex-shrink-0" aria-hidden="true">✓</span>

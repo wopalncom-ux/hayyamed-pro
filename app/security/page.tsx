@@ -30,8 +30,8 @@ const SECURITY_SECTIONS = [
   {
     icon: "🏛",
     title: "Application infrastructure — Qatar (GCC)",
-    body: "The application is deployed on Google Cloud Platform's me-central1 region, located in Doha, Qatar. Database storage does not currently reside in the GCC region. Contact us to discuss in-region data residency requirements for hospital procurement or government data sovereignty policies.",
-    tags: ["GCP me-central1 (Doha)", "Application layer in Qatar"],
+    body: "The application is deployed on Google Cloud Platform's me-central1 region, located in Doha, Qatar. The production database is also hosted in-region in Qatar. Contact us to discuss data residency requirements for hospital procurement or government data sovereignty policies.",
+    tags: ["GCP me-central1 (Doha)", "Application and database hosted in Qatar"],
   },
   {
     icon: "🔒",
@@ -81,7 +81,7 @@ const COMPLIANCE_ITEMS = [
   {
     standard: "Qatar PDPL (Law No. 13 of 2016)",
     status: "Compliant",
-    note: "Data residency in Qatar (GCP me-central1 Doha), consent-based data processing, data subject rights supported.",
+    note: "Application and database both hosted in Qatar (GCP me-central1 Doha) with consent-based data processing and data subject rights supported. Contact us for a current data residency attestation for procurement.",
   },
   {
     standard: "SOC 2 Type II",
@@ -101,7 +101,7 @@ const COMPLIANCE_ITEMS = [
   {
     standard: "GCC Data Residency",
     status: "Compliant",
-    note: "All healthcare professional data stored in Qatar (GCP me-central1). No cross-border transfer.",
+    note: "Both the application layer and the database run in Qatar (GCP me-central1) — full in-region data residency for customers requiring GCC data residency for hospital or government procurement.",
   },
 ];
 
@@ -128,7 +128,7 @@ export default function SecurityPage() {
             Built for hospital enterprise procurement
           </div>
           <h1 className="text-4xl sm:text-5xl font-bold text-[#111] tracking-tight mb-5">
-            Healthcare-grade security.<br />Application hosted in Qatar.
+            Healthcare-grade security.<br />Data stored in Qatar.
           </h1>
           <p className="text-lg text-[#64748b] max-w-2xl mx-auto mb-8">
             Hayya Med Pro is built to meet the security and data protection requirements of GCC hospitals, government health authorities, and enterprise procurement teams.
